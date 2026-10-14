@@ -194,7 +194,7 @@ If uncertain, write it like:
 
 ### Writing Style
 - **Academic tone**: Avoid overly formal or theoretical language
-- **Tutorial oversimplification**: Don't assume readers are beginners
+- **Talking down**: Readers are working developers, seniors included, who do not use this framework daily. Keep explanations simple because the framework is unfamiliar, never because the reader is slow. Explain framework-specific terms at first use; do not explain general programming
 - **Feature listing**: Avoid dry enumeration without context
 - **Sales pitch tone**: Keep commercial mentions brief and relevant
 - **Chronology inversion**: Don’t reference future posts as already published
@@ -235,3 +235,5 @@ If uncertain, write it like:
 - Provide troubleshooting guidance
 - Reference specific tool versions
 - Include complete working examples
+### Alternatives are friends (set by the author, 2026-10-09)
+- When the post mentions other libraries, samples or approaches that solve the same problem, the tone is friendly and academic: describe what they do well, in their own terms, recommend them for the cases they fit, and never criticize (no license digs, no "hard to beat", no "wrong for"). The position is "there are other ways, good for them, we love our way and here is why", followed by the concrete reasons the author's way fits the author's case.
