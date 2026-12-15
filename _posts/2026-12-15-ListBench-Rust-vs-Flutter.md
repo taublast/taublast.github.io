@@ -36,7 +36,7 @@ With [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.Rust), your UI looks 
 
 But with things moving so fast, I wanted to know where DrawnUI stands today. If I were starting a cross-platform app in Rust, could I get scrolling as smooth as **Flutter** on an ordinary Android phone?
 
-## Try it yourself
+## Try It Yourself
 
 Below are live web apps, not static images. Try scrolling in any direction with any effort.
 
