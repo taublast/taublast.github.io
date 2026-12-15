@@ -7,7 +7,7 @@ permalink: /listbench/
 categories: [DrawnUI, Rust]
 tags: [drawnui, rust, flutter, android, webassembly, performance]
 image:
-  path: /assets/img/listbench-cover.png
+  path: /assets/img/listbench-cover.jpg
   width: 1280
   height: 720
   alt: "DrawnUI vs Flutter, a recycled list of 10K items on Android and in a browser"
@@ -120,7 +120,7 @@ One detail worth keeping in mind for later. In Chrome both apps use **Skia**. Th
 
 So far, we’ve been scrolling web apps in a browser. But what happens when we run both apps natively on a real Android device?
 
-![The contact cards in DrawnUI for Rust and Flutter](/assets/img/listbench-screens.png)
+![The contact cards in DrawnUI for Rust and Flutter](/assets/img/listbench-screens.webp)
 
 Getting recycled cells to scroll smoothly is maybe hardest on real Android devices. Used same mid-range Blackview BV8800, running Android 11, with a Helio G96, a Mali-G57 GPU and a 90 Hz screen. That gives us about 11 ms to draw each frame. Built the list twice, using recycled cells in DrawnUI and `ListView.builder` in Flutter.
 
@@ -248,3 +248,16 @@ Flutter used less memory with bios though. For that steady scroll it took 122 MB
 ## What’s Next?
 
 In **Part II**, we’ll compare DrawnUI for Rust with [RealNative](https://github.com/ovvyx/realnative)! This time we’ll write both UIs in Rust, and both frameworks use Skia, making this a closer and more even comparison. We will take RealNative’s own shop demo and port it to DrawnUI, keeping same catalog, layout and photos. Which one would scroll more smoothly through 3,000 products with photos?
+
+## Links and Resources
+
+- [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.Rust) and [Rust API docs](https://docs.rs/drawnui/)
+- [DrawnUI sample](https://github.com/DrawnUi/DrawnUi.ListBench.Rust), [exact revision I measured](https://github.com/DrawnUi/DrawnUi.ListBench.Rust/tree/3874350f5f2b291993a26b6298b4ea852f055f77) and [Flutter sample](https://github.com/DrawnUi/DrawnUi.ListBench.Flutter)
+- [Measurement script](https://github.com/DrawnUi/DrawnUi.ListBench/blob/main/dev/measure.sh) to run the tests on your phone
+- [Flutter’s ListView.builder](https://api.flutter.dev/flutter/widgets/ListView/ListView.builder.html) for building rows on demand
+- [DrawnUI for .NET](https://github.com/DrawnUi/DrawnUi.Net) and [DrawnUI Docs](https://drawnui.net/). If the `draw:` namespace is new to you, start with [Getting started](https://drawnui.net/articles/getting-started.html).
+- [Skia](https://skia.org/) is the graphics engine DrawnUI uses through Rust bindings in this benchmark and through [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET.
+
+---
+
+*The author is available for consulting and development. Feel free to [reach out](https://taublast.github.io/about/).*
