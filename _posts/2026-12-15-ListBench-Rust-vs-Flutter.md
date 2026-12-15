@@ -2,7 +2,7 @@
 layout: post
 date: 2026-12-15 16:20:00 +0100
 title: "DrawnUI for Rust Beats Flutter in a 10K-Row Scrolling Benchmark"
-description: "DrawnUI for Rust vs Flutter on Android and in Chrome. I tested recycled cells against Flutter’s ListView.builder. Scroll both lists of 10,000 contacts live inside this article."
+description: "DrawnUI for Rust vs Flutter on Android and in Chrome. Tested recycled cells against Flutter’s ListView.builder. Scroll both lists of 10,000 contacts live inside this article."
 permalink: /listbench/
 categories: [DrawnUI, Rust]
 tags: [drawnui, rust, flutter, android, webassembly, performance]
