@@ -16,19 +16,15 @@ comments: false
 
 Can Rust beat Flutter at scrolling through 10,000 contacts? Working on DrawnUI, I’m probably the first person concerned about which list of recycled cells is more performant. Let's collect some numbers!
 
-## What is DrawnUI?
+## DrawnUI for Rust
 
-DrawnUI is a package you add to your project to build pixel-perfect, accessible UI across platforms. In Rust it’s a crate. It gives you layouts, controls, bindings and gestures, and draws your UI on a canvas.
+DrawnUI is a package you add to your project to build pixel-perfect, accessible UI across platforms. In Rust it’s a crate. It gives you layouts, controls, bindings and gestures, and draws your UI on a canvas. With [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.Rust), your UI looks the same on Android, iOS, macOS, Windows, Linux and in a browser.
 
-You might already know [DrawnUI for .NET](https://drawnui.net/). You can use it with .NET MAUI, WPF, Blazor WebAssembly, Blazor Server and OpenTK, or run it in your browser with WebAssembly alone.
-
-Today we have agentic development in mind and DrawnUI is AI-development friendly.  You can give your agent [DrawnUI Skills from GitHub](https://github.com/DrawnUi/DrawnUi.Skills) or connect it to DrawnUI’s MCP server at `https://mcp.drawnui.org/mcp`. Say you like how a contact card looks in some app. Give your coding agent a screenshot and ask it to build a scrollable list of cards just like it.
-
-## Why Rust?
+You might already know [DrawnUI for .NET](https://drawnui.net/). You can use it with .NET MAUI, WPF, Blazor WebAssembly, Blazor Server and OpenTK, or run it in your browser with WebAssembly alone. Today DrawnUI can be used for .NET, React and Rust.
 
 Would I have chosen Rust for DrawnUI five years ago? With AI-assisted development, that decision got a lot easier. I wanted Rust’s performance and memory safety, and I wanted to keep building UI the way I was used to.
 
-With [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.Rust), your UI looks the same on Android, iOS, macOS, Windows, Linux and in a browser.
+DrawnUI coupled with Rust language fit agentic development flow perfectly. You can give your agent [DrawnUI Skills from GitHub](https://github.com/DrawnUi/DrawnUi.Skills) or connect it to DrawnUI’s MCP server at `https://mcp.drawnui.org/mcp`. Say you like how a contact card looks in some app. Give your coding agent a screenshot and ask it to build a scrollable list of cards just like it.
 
 But with things moving so fast, I wanted to know where DrawnUI stands today. If I were starting a cross-platform app in Rust, could I get scrolling as smooth as **Flutter** on an ordinary Android phone?
 
