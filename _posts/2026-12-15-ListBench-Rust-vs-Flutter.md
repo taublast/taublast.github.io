@@ -14,9 +14,7 @@ image:
 comments: false
 ---
 
-Can Rust beat Flutter at scrolling through 10,000 contacts? In DrawnUI I used recycled cells. When a contact scrolls out of view, I reuse its cell for another contact, updating the initials, name, email and bio. In Flutter I used `ListView.builder` which lazily builds and disposes of item widgets only as they scroll into and out of the viewport.
-
-Working on DrawnUI, I’m probably the first person concerned about which list of recycled cells is more performant. Give both a flick before you look at my numbers.
+Can Rust beat Flutter at scrolling through 10,000 contacts? Working on DrawnUI, I’m probably the first person concerned about which list of recycled cells is more performant. Let's collect some numbers!
 
 ## What is DrawnUI?
 
@@ -39,6 +37,8 @@ But with things moving so fast, I wanted to know where DrawnUI stands today. If 
 ## Try It Yourself
 
 Below are live web apps, not static images. Try scrolling in any direction with any effort.
+
+In DrawnUI I used recycled cells mecanics, in Flutter i went with `ListView.builder` which lazily builds and disposes of item widgets only as they scroll into and out of the viewport.
 
 Both apps generate the same 10,000 contacts, byte for byte. Each card has same distinct UI elements, uses same Roboto font and has same dimensions. Some contacts have bios, so rows have different heights. You’re looking at DrawnUI for Rust and Flutter’s standard JavaScript build.
 
