@@ -36,8 +36,8 @@ But with things moving so fast, I wanted to know where DrawnUI stands today. If 
 
 ### Time to First Frame (TTFF)
 
-But before that a quick test, how soon can I see the first frame on a cold start on Android real device? Alternating between 20 cold starts each.  
-Median time to first frame was **167 ms for DrawnUI and 248.5 ms for Flutter**. Even the slowest DrawnUI start beat the fastest Flutter start in that set.
+But before that a quick test, how soon can we see the first frame on a cold start on Android real device?  
+Alternating between 20 cold starts each, median time to first frame was **167 ms for DrawnUI and 248.5 ms for Flutter**. Even the slowest DrawnUI start beat the fastest Flutter start in that set.
 
 <video controls muted playsinline preload="metadata" style="display:block;width:100%;max-height:72vh" src="/assets/vids/listbench-start.mp4"></video>
 
