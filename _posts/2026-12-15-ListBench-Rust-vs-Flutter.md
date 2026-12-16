@@ -34,6 +34,13 @@ With [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.Rust), your UI looks 
 
 But with things moving so fast, I wanted to know where DrawnUI stands today. If I were starting a cross-platform app in Rust, could I get scrolling as smooth as **Flutter** on an ordinary Android phone?
 
+### Time to First Frame (TTFF)
+
+But before that a quick test, how soon can I see the first frame on a cold start on Android real device? Alternating between 20 cold starts each.  
+Median time to first frame was **167 ms for DrawnUI and 248.5 ms for Flutter**. Even the slowest DrawnUI start beat the fastest Flutter start in that set.
+
+<video controls muted playsinline preload="metadata" style="display:block;width:100%;max-height:72vh" src="/assets/vids/listbench-start.mp4"></video>
+
 ## Try It Yourself
 
 Below are live web apps, not static images. Try scrolling in any direction with any effort.
@@ -127,14 +134,6 @@ Getting recycled cells to scroll smoothly is maybe hardest on real Android devic
 At a steady speed through 10,000 contacts with bios, I’d happily scroll either native list. Both had a median of **2 late frames** in five seconds. What happens if I start flinging and we have to load more contacts as we go?
 
 I gave both native apps the same 16 flings in an endless feed with rows of different heights. Across five runs, DrawnUI had **zero late frames every time**. Flutter had **5 to 8**, with a median of **6**.
-
-### Time to First Frame (TTFF)
-
-How soon can I see the first frame on a cold start? I force-stopped each app before launching it, alternating between them for 20 cold starts each. Median time to first frame was **167 ms for DrawnUI and 248.5 ms for Flutter**. Even the slowest DrawnUI start beat the fastest Flutter start in that set.
-
-Here’s what launching each app looks like, starting from the tap on the icon.
-
-<video controls muted playsinline preload="metadata" style="display:block;width:100%;max-height:72vh" src="/assets/vids/listbench-start.mp4"></video>
 
 ## Results and Test Setup
 
@@ -231,7 +230,7 @@ The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnU
 
 ## Did DrawnUI Beat Flutter?
 
-Well, on this phone, in these tests, yes.
+On this phone, in these tests, yes.
 
 In Chrome on my Blackview BV8800, DrawnUI for Rust 1.8.4 recorded fewer late frames scrolling through 10,000 contacts than both web builds of Flutter 3.50.1.
 
