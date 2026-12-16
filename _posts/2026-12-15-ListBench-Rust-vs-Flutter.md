@@ -91,7 +91,7 @@ Both apps generate the same 10,000 contacts, byte for byte. Each card has same d
 
 </section>
 
-In my browser, Flutter shows up slightly faster, having a smaller payload.
+Flutter has a slightly smaller payload:
 
 | Web build | Compressed download |
 |:--|--:|
