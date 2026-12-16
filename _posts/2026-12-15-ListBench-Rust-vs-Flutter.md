@@ -165,7 +165,7 @@ If you try just one thing, open the two lists with bios on your phone. Give each
 
 The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.ListBench.Rust) and [Flutter](https://github.com/DrawnUi/DrawnUi.ListBench.Flutter), and the [measurement script](https://github.com/DrawnUi/DrawnUi.ListBench/blob/main/dev/measure.sh) is there too.
 
-<details markdown="1">
+ 
 <summary>Results in Chrome</summary>
 
 | Metric | DrawnUI for Rust | Flutter, standard | Flutter, WebAssembly |
@@ -191,9 +191,7 @@ The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnU
 | Slowest 1% / longest gap | 21.8 / 21.9 ms | 21.8 / 103.7 ms | 32.7 / 43.6 ms |
 | **Rows on screen after reload**, same / different heights | **51 / 58 ms** | 82 / 75 ms | 66 / 65 ms |
 
-</details>
-
-<details markdown="1">
+ 
 <summary>Results as Android apps</summary>
 
 | Metric | DrawnUI for Rust | Flutter |
@@ -226,7 +224,6 @@ The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnU
 | Rows on screen after reload | **39 ms** | 49 ms |
 | Memory | 139 MB | 122 MB |
 
-</details>
 
 ## Did DrawnUI Beat Flutter?
 
