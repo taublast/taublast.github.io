@@ -1,5 +1,7 @@
 ---
 # the default layout is 'page'
+title: About
+description: "Nick Kovalsky, freelance cross-platform developer: .NET MAUI, Blazor, WPF, OpenTK and Rust apps, creator of DrawnUI."
 icon: fas fa-info-circle
 order: 4
 ---
