@@ -22,9 +22,7 @@ DrawnUI is a package you add to your project to build pixel-perfect, accessible 
 
 You might already know [DrawnUI for .NET](https://drawnui.net/). You can use it with .NET MAUI, WPF, Blazor WebAssembly, Blazor Server and OpenTK, or run it in your browser with WebAssembly alone.
 
-I had agentic development in mind here. Say you like how a contact card looks in some app. Give your coding agent a screenshot and ask it to build a scrollable list of cards just like it.
-
-You can give your agent [DrawnUI Skills from GitHub](https://github.com/DrawnUi/DrawnUi.Skills) or connect it to DrawnUI’s MCP server at `https://mcp.drawnui.org/mcp`. For this list, it can look up how `SkiaScroll` works and find Rust examples of cell recycling.
+Today we have agentic development in mind and DrawnUI is AI-development friendly.  You can give your agent [DrawnUI Skills from GitHub](https://github.com/DrawnUi/DrawnUi.Skills) or connect it to DrawnUI’s MCP server at `https://mcp.drawnui.org/mcp`. Say you like how a contact card looks in some app. Give your coding agent a screenshot and ask it to build a scrollable list of cards just like it.
 
 ## Why Rust?
 
