@@ -121,51 +121,6 @@ That’s why I put standard Flutter next to DrawnUI above. It scrolled better he
 
 One detail worth keeping in mind for later. In Chrome both apps use **Skia**. That includes [both Flutter web builds](https://docs.flutter.dev/perf/impeller).
 
-## What About Android?
-
-### Same list, same phone
-
-So far, we’ve been scrolling web apps in a browser. But what happens when we run both apps natively on a real Android device?
-
-![The contact cards in DrawnUI for Rust and Flutter](/assets/img/listbench-screens.webp)
-
-Getting recycled cells to scroll smoothly is maybe hardest on real Android devices. Used same mid-range Blackview BV8800, running Android 11, with a Helio G96, a Mali-G57 GPU and a 90 Hz screen. That gives us about 11 ms to draw each frame. Built the list twice, using recycled cells in DrawnUI and `ListView.builder` in Flutter.
-
-At a steady speed through 10,000 contacts with bios, I’d happily scroll either native list. Both had a median of **2 late frames** in five seconds. What happens if I start flinging and we have to load more contacts as we go?
-
-I gave both native apps the same 16 flings in an endless feed with rows of different heights. Across five runs, DrawnUI had **zero late frames every time**. Flutter had **5 to 8**, with a median of **6**.
-
-## Results and Test Setup
-
-I used DrawnUI for Rust 1.8.4, Flutter 3.50.1 and Chrome 150. I ran **5** rounds on Android and aimed for **3** in Chrome. For the endless feed in Chrome I had three clean runs per setup, except with bios, where DrawnUI and Flutter WebAssembly each had four. Tables show medians with ranges in parentheses where available. Launch times come from a separate **20**-start test. I measured the web sample with DrawnUI for Rust 1.8.4. Live demo here runs on [1.8.5](https://github.com/DrawnUi/DrawnUi.Rust/tree/v1.8.5), which slightly tweaks the fling end animation at display scales below 1.5.
-
-<details markdown="1">
-<summary>How I measured each run</summary>
-
-- I read displayed frames from Android’s SurfaceFlinger for the native apps and Chrome’s frame trace for the web builds. The slowest 1% figure reports the 99th percentile of the gaps between frames.
-- For the feed I counted frames only while the list moved. I recorded time spent at the end waiting for data separately.
-- For the steady scroll I used Flutter’s `jumpTo` and DrawnUI’s `scroll_by` over 450 refresh intervals. The frame counts come from the measured trace window.
-- Reload time starts when the list gets its new items and ends at the first displayed frame with rows. I used the median of 14 warm reloads after one cold load.
-- For time to first frame I recorded `TotalTime` from `adb shell am start -W`. I didn’t measure when the list became interactive or compare web startup times.
-- I changed the app order each round, enabled Do Not Disturb, checked battery, temperature and CPU limits, and excluded runs where the phone capped its CPU.
-
-</details>
-
-In Flutter I give `ListView.builder` a function that builds the widgets for a contact. In DrawnUI I give the list a template and a function that binds a contact to an existing cell. The DrawnUI app also caches each rendered row as a GPU image.
-
-Over a scroll I counted 250 row builds in Flutter and 246 rebinds in DrawnUI. They’re doing roughly the same number of trips through my code. What happens inside each trip is different. A rebind changes the controls already in the cell. A Flutter build describes the row with a new set of widgets that Flutter uses to update the UI.
-
-The measurements cover the whole app, including those choices. To put a number on the cost of caching alone, I’d have to change just the cache and run the test again.
-
-## Run it on Your Phone
-
-If you want to see what each app does when you reach the last loaded contact, try the endless feed. On this phone DrawnUI kept moving while Flutter sometimes waited for data.
-
-If you try just one thing, open the two lists with bios on your phone. Give each a fast flick and reverse direction halfway through. I’d love to know which one feels smoother, especially if you get a different result. Please include your phone model, refresh rate and browser version.
-
-The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.ListBench.Rust) and [Flutter](https://github.com/DrawnUi/DrawnUi.ListBench.Flutter), and the [measurement script](https://github.com/DrawnUi/DrawnUi.ListBench/blob/main/dev/measure.sh) is there too.
-
- 
 <summary>Results in Chrome</summary>
 
 | Metric | DrawnUI for Rust | Flutter, standard | Flutter, WebAssembly |
@@ -191,7 +146,22 @@ The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnU
 | Slowest 1% / longest gap | 21.8 / 21.9 ms | 21.8 / 103.7 ms | 32.7 / 43.6 ms |
 | **Rows on screen after reload**, same / different heights | **51 / 58 ms** | 82 / 75 ms | 66 / 65 ms |
 
- 
+
+## What About Android?
+
+### Same list, same phone
+
+So far, we’ve been scrolling web apps in a browser. But what happens when we run both apps natively on a real Android device?
+
+![The contact cards in DrawnUI for Rust and Flutter](/assets/img/listbench-screens.webp)
+
+Getting recycled cells to scroll smoothly is maybe hardest on real Android devices. Used same mid-range Blackview BV8800, running Android 11, with a Helio G96, a Mali-G57 GPU and a 90 Hz screen. That gives us about 11 ms to draw each frame. Built the list twice, using recycled cells in DrawnUI and `ListView.builder` in Flutter.
+
+At a steady speed through 10,000 contacts with bios, I’d happily scroll either native list. Both had a median of **2 late frames** in five seconds. What happens if I start flinging and we have to load more contacts as we go?
+
+I gave both native apps the same 16 flings in an endless feed with rows of different heights. Across five runs, DrawnUI had **zero late frames every time**. Flutter had **5 to 8**, with a median of **6**.
+
+
 <summary>Results as Android apps</summary>
 
 | Metric | DrawnUI for Rust | Flutter |
@@ -224,6 +194,34 @@ The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnU
 | Rows on screen after reload | **39 ms** | 49 ms |
 | Memory | 139 MB | 122 MB |
 
+
+## Test Setup
+
+I used DrawnUI for Rust 1.8.4, Flutter 3.50.1 and Chrome 150. I ran **5** rounds on Android and aimed for **3** in Chrome. For the endless feed in Chrome I had three clean runs per setup, except with bios, where DrawnUI and Flutter WebAssembly each had four. Tables show medians with ranges in parentheses where available. Launch times come from a separate **20**-start test. I measured the web sample with DrawnUI for Rust 1.8.4. Live demo here runs on [1.8.5](https://github.com/DrawnUi/DrawnUi.Rust/tree/v1.8.5), which slightly tweaks the fling end animation at display scales below 1.5.
+
+<details markdown="1">
+<summary>How I measured each run</summary>
+
+- I read displayed frames from Android’s SurfaceFlinger for the native apps and Chrome’s frame trace for the web builds. The slowest 1% figure reports the 99th percentile of the gaps between frames.
+- For the feed I counted frames only while the list moved. I recorded time spent at the end waiting for data separately.
+- For the steady scroll I used Flutter’s `jumpTo` and DrawnUI’s `scroll_by` over 450 refresh intervals. The frame counts come from the measured trace window.
+- Reload time starts when the list gets its new items and ends at the first displayed frame with rows. I used the median of 14 warm reloads after one cold load.
+- For time to first frame I recorded `TotalTime` from `adb shell am start -W`. I didn’t measure when the list became interactive or compare web startup times.
+- I changed the app order each round, enabled Do Not Disturb, checked battery, temperature and CPU limits, and excluded runs where the phone capped its CPU.
+
+</details>
+
+In Flutter I give `ListView.builder` a function that builds the widgets for a contact. In DrawnUI I give the list a template and a function that binds a contact to an existing cell. The DrawnUI app also caches each rendered row as a GPU image.
+
+Over a scroll I counted 250 row builds in Flutter and 246 rebinds in DrawnUI. They’re doing roughly the same number of trips through my code. What happens inside each trip is different. A rebind changes the controls already in the cell. A Flutter build describes the row with a new set of widgets that Flutter uses to update the UI.
+
+The measurements cover the whole app, including those choices. To put a number on the cost of caching alone, I’d have to change just the cache and run the test again.
+
+If you want to see what each app does when you reach the last loaded contact, try the endless feed. On this phone DrawnUI kept moving while Flutter sometimes waited for data.
+
+If you try just one thing, open the two lists with bios on your phone. Give each a fast flick and reverse direction halfway through. I’d love to know which one feels smoother, especially if you get a different result. Please include your phone model, refresh rate and browser version.
+
+The source is on GitHub for [DrawnUI for Rust](https://github.com/DrawnUi/DrawnUi.ListBench.Rust) and [Flutter](https://github.com/DrawnUi/DrawnUi.ListBench.Flutter), and the [measurement script](https://github.com/DrawnUi/DrawnUi.ListBench/blob/main/dev/measure.sh) is there too.
 
 ## Did DrawnUI Beat Flutter?
 
