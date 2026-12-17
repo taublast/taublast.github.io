@@ -21,7 +21,7 @@ timezone:
 
 title: Nick Kovalsky # the main title
 
-tagline: Freelance .NET developer # it will display as the sub-title
+tagline: “Hold my beer. Skia's fine.” # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
   Articles on cross-platform apps with DrawnUI, .NET MAUI, SkiaSharp and Rust: smooth lists, camera, shaders, games and real-phone benchmarks.
